@@ -2,7 +2,7 @@ import ServiceManager from '../managers/ServiceManager.js'
 
 const serviceManager = new ServiceManager('./src/data/services.json')
 
-export const getServices= async (req, res) => {
+export const getServices = async (req, res) => {
   try {
     const services = await serviceManager.getServices();
 
@@ -18,7 +18,7 @@ export const getServices= async (req, res) => {
   }
 }
 
-export const getServiceById =  async (req, res) => {
+export const getServiceById = async (req, res) => {
   try {
     const service = await serviceManager.getServiceById(req.params.sid);
 
@@ -54,7 +54,7 @@ export const addService = async (req, res) => {
   }
 }
 
-export const updatedService= async (req, res) => {
+export const updatedService = async (req, res) => {
   try {
     const result = await serviceManager.updateService(req.params.sid, req.body);
 
@@ -71,7 +71,7 @@ export const updatedService= async (req, res) => {
   }
 }
 
-export const deleteService=  async (req, res) => {
+export const deleteService = async (req, res) => {
   try {
     const result = await serviceManager.deleteService(req.params.sid);
 

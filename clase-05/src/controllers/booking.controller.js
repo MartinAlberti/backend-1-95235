@@ -5,12 +5,12 @@ const bookingManager = new BookingManager(
   "./src/data/services.json",
 );
 
-export const getBookings = async (req,res)=>{
-    // TODO: Realizar la logica de traer todos lo bookings
-    res.json({message:"Por implementar"})
+export const getBookings = async (req, res) => {
+  // TODO: Realizar la logica de traer todos lo bookings
+  res.json({ message: "Por implementar" })
 }
 
-export const getBookingById= async (req, res) => {
+export const getBookingById = async (req, res) => {
   try {
     const booking = await bookingManager.getBookingById(req.params.bid);
 
@@ -49,7 +49,7 @@ export const createBooking = async (req, res) => {
   }
 }
 
-export const addServiceToBooking =  async (req, res) => {
+export const addServiceToBooking = async (req, res) => {
   const { bid, sid } = req.params;
 
   try {
