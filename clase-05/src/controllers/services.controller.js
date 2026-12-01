@@ -1,15 +1,13 @@
-import ServiceManager from '../managers/ServiceManager.js'
+import ServiceService from "../services/service.service.js";
 
-const serviceManager = new ServiceManager('./src/data/services.json')
+
+const serviceService = new ServiceService()
 
 export const getServices = async (req, res) => {
   try {
-    const services = await serviceManager.getServices();
+    const services = await serviceService.getServices()
 
-    res.json({
-      payload: services,
-      status: "Ok",
-    });
+    res.status(200).json(services);
   } catch (error) {
     res.status(500).json({
       status: "NotOk",
@@ -19,20 +17,15 @@ export const getServices = async (req, res) => {
 }
 
 export const getServiceById = async (req, res) => {
+  const { sid } = req.params
   try {
-    const service = await serviceManager.getServiceById(req.params.sid);
+    const service = await serviceService.getServiceById(sid);
 
     if (!service) {
-      return res.status(404).json({
-        status: "NotOk",
-        message: "Servicio no encontrado",
-      });
+      return res.status(404).json(service);
     }
 
-    res.json({
-      payload: service,
-      status: "Ok",
-    });
+    res.json(service);
   } catch (error) {
     res.status(500).json({
       status: "NotOk",

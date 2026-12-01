@@ -1,10 +1,10 @@
 import { readFile, writeFile } from "node:fs/promises";
-import ServiceManager from "./ServiceManager.js";
+import ServiceDAO from "../dao/services.dao.js";
 
 export default class BookingManager {
   constructor(databasePath, servicesPath) {
     this.databasePath = databasePath;
-    this.serviceManager = new ServiceManager(servicesPath);
+    this.serviceManager = new ServiceDAO(servicesPath);
   }
 
   async #save(bookings) {
