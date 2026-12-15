@@ -1,6 +1,8 @@
-//Completado: rechazar IDs numericos invalidos antes de llegar al controller.
+// Nuevo: validar ObjectId en lugar de IDs numericos.
+import mongoose from "mongoose";
+
 export function validateId(req, res, next, id) {
-    if (!/^\d+$/.test(id) || !Number.isSafeInteger(Number(id)) || Number(id) <= 0) {
+    if (!mongoose.isObjectIdOrHexString(id)) {
         return res.status(400).json({ status: "NotOk", message: "Id invalido" });
     }
     next();

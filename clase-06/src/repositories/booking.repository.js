@@ -1,8 +1,8 @@
 //Completado: repository de reservas que faltaba en la clase anterior.
-import BookingDAO from "../dao/bookings.dao.js";
+import BookingDAO from "../dao/mongo/bookings.mongo.dao.js";
 
 export default class BookingRepository {
-    constructor(dao = new BookingDAO("./src/data/bookings.json")) {
+    constructor(dao = new BookingDAO()) {
         this.dao = dao;
     }
 

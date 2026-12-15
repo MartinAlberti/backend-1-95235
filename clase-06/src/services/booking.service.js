@@ -54,11 +54,11 @@ export default class BookingService {
             if (!service) return { payload: null, status: "NotOk", message: "Servicio no encontrado" };
 
             // IDs numericos en FileSystem.
-            const existingService = booking.services.find(item => item.service === service.id);
+            const existingService = booking.services.find(item => item.service.equals(service.id));
             if (existingService) {
                 existingService.quantity += 1;
             } else {
-                booking.services.push({ service: service.id, quantity: 1 });
+                booking.services.push({ service: service._id, quantity: 1 });
             }
 
             const updatedBooking = await this.repository.saveBooking(booking);

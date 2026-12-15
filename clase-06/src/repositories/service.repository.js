@@ -1,8 +1,8 @@
-import ServiceDAO from "../dao/services.dao.js";
+import ServiceDAO from "../dao/mongo/services.mongo.dao.js";
 
 export default class ServiceRepository {
     //Completado: se utiliza el DAO recibido en el constructor.
-    constructor(dao = new ServiceDAO("./src/data/services.json")) {
+    constructor(dao = new ServiceDAO()) {
         this.dao = dao;
     }
 
